@@ -10,7 +10,11 @@ sudo rsync -aAXH --numeric-ids --delete --info=progress2 \
   --exclude='/boot/*' \
   --exclude='/lib/modules/*' \
   --exclude='/etc/fstab' \
-  --exclude='/etc/mtab' \
+  --exclude='/etc/hostname' \
+  --exclude='/etc/hosts' \
+  --exclude='/etc/resolv.conf' \
   --exclude='/etc/machine-id' \
   --exclude='/var/lib/dbus/machine-id' \
-  root@OLD_SERVER_IP:/ /
+  --exclude='/etc/ssh/ssh_host_*' \
+  --exclude='/swap.img' \
+  root@ARVAN_IP:/ /
