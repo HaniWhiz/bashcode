@@ -1,0 +1,76 @@
+#!/bin/bash
+
+# --- CONFIGURATION ---
+# Change these values if you use this script for a different repository later
+USERNAME="haniwhiz"
+REPO_NAME="python"
+BRANCH="main"
+REMOTE_URL="https://github.com/$USERNAME/$REPO_NAME.git"
+
+echo "========================================"
+echo " Starting Automated GitHub Push Script  "
+echo "========================================"
+
+# 1. Initialize Git if it hasn't been done yet
+if [ ! -d ".git" ]; then
+    echo "[*] Initializing local Git repository..."
+    git init
+    git branch -M $BRANCH
+else
+    echo "[*] Git repository already initialized."
+fi
+
+# 2. Configure credential helper to remember your token locally
+echo "[*] Configuring Git to securely remember your token..."
+git config --global credential.helper store
+
+# 3. Set or update the remote origin URL
+if git remote | grep -q "origin"; then
+    echo "[*] Updating existing remote origin URL..."
+    git remote set-url origin $REMOTE_URL
+else
+    echo "[*] Adding new remote origin URL..."
+    git remote add origin $REMOTE_URL
+fi
+
+# 4. Ask user for files to add
+echo "----------------------------------------"
+echo "Available files in this directory:"
+ls -F | grep -v 'git_push.sh'
+echo "----------------------------------------"
+read -p "Enter the filename to add (or type '.' to add all files): " FILE_CHOICE
+
+if [ -z "$FILE_CHOICE" ]; then
+    echo "[!] No file specified. Defaulting to current directory (.)"
+    FILE_CHOICE="."
+fi
+
+git add "$FILE_CHOICE"
+
+# 5. Get commit message
+read -p "Enter your commit message: " COMMIT_MSG
+if [ -z "$COMMIT_MSG" ]; then
+    COMMIT_MSG="Update files via automated script"
+fi
+
+git commit -m "$COMMIT_MSG"
+
+# 6. Pull remote updates first to avoid "[rejected] (fetch first)" conflicts
+echo "[*] Checking for any remote changes on GitHub..."
+git pull origin $BRANCH --rebase
+
+# 7. Push to GitHub
+echo "[*] Pushing changes to GitHub..."
+echo "💡 NOTE: If prompted, enter your username ($USERNAME) and paste your Personal Access Token as the password."
+echo "   Git will save them so you won't have to enter them next time."
+echo "----------------------------------------"
+
+git push -u origin $BRANCH
+
+if [ $? -eq 0 ]; then
+    echo "----------------------------------------"
+    echo "🎉 Success! Your code is now live on https://github.com/$USERNAME/$REPO_NAME"
+else
+    echo "----------------------------------------"
+    echo "❌ Push failed. Please check any error messages above."
+fi
