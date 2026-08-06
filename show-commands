@@ -1,0 +1,1 @@
+reza ALL=(ALL) NOEXEC: /usr/bin/cat /var/log/x-ui/3xipl-banned.log, /usr/bin/cat *, /usr/bin/ls *, /usr/bin/find *, /usr/bin/pwd, /usr/bin/tail *, /usr/bin/grep *, /usr/bin/less *, /bin/systemctl status *, /usr/bin/systemctl status *, !/usr/bin/cat /etc/sudoers, !/usr/bin/cat /etc/sudoers.d/*, !/usr/bin/cat /etc/shadow, !/usr/sbin/visudo, !/usr/sbin/reboot, !/sbin/reboot, !ALL
