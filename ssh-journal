@@ -1,0 +1,35 @@
+ubuntu@goethe:~$ sudo journalctl -u ssh --since "2 hours ago" | grep -Ei 'disconnect|closed|timeout|session'
+Aug 08 13:25:31 goethe sshd[20956]: Connection closed by invalid user  18.97.5.65 port 38136 [preauth]
+Aug 08 13:33:44 goethe sshd[21017]: Connection closed by invalid user cusadmin 195.178.110.137 port 42712 [preauth]
+Aug 08 13:42:23 goethe sshd[21081]: Connection closed by authenticating user root 114.143.26.9 port 50828 [preauth]
+Aug 08 13:43:41 goethe sshd[21097]: pam_unix(sshd:session): session opened for user ubuntu(uid=1000) by ubuntu(uid=0)
+Aug 08 13:47:27 goethe sshd[21181]: Connection closed by invalid user admin 195.178.110.137 port 43172 [preauth]
+Aug 08 13:56:34 goethe sshd[21253]: Connection closed by authenticating user root 114.143.26.9 port 56444 [preauth]
+Aug 08 14:01:10 goethe sshd[21295]: Connection closed by invalid user admin 195.178.110.137 port 33550 [preauth]
+Aug 08 14:05:53 goethe sshd[21332]: pam_unix(sshd:session): session opened for user ubuntu(uid=1000) by ubuntu(uid=0)
+Aug 08 14:07:40 goethe sshd[21479]: Connection closed by 31.166.77.18 port 50616
+Aug 08 14:10:46 goethe sshd[21604]: Connection closed by invalid user admin 185.60.136.87 port 46542 [preauth]
+Aug 08 14:13:22 goethe sshd[21630]: Connection closed by invalid user orangepi 185.60.136.87 port 59558 [preauth]
+Aug 08 14:15:13 goethe sshd[21646]: Connection closed by invalid user postgres 195.178.110.137 port 39612 [preauth]
+Aug 08 14:15:55 goethe sshd[21654]: Connection closed by authenticating user root 185.60.136.87 port 33756 [preauth]
+Aug 08 14:17:10 goethe sshd[21669]: Connection closed by authenticating user root 114.143.26.9 port 56077 [preauth]
+Aug 08 14:28:47 goethe sshd[21868]: Connection closed by invalid user service 195.178.110.137 port 35896 [preauth]
+Aug 08 14:31:30 goethe sshd[21897]: Connection closed by authenticating user root 114.143.26.9 port 58321 [preauth]
+Aug 08 14:38:40 goethe sshd[21952]: pam_unix(sshd:session): session opened for user ubuntu(uid=1000) by ubuntu(uid=0)
+Aug 08 14:38:44 goethe sshd[22018]: pam_unix(sshd:session): session opened for user ubuntu(uid=1000) by ubuntu(uid=0)
+Aug 08 14:38:47 goethe sshd[22076]: pam_unix(sshd:session): session opened for user ubuntu(uid=1000) by ubuntu(uid=0)
+Aug 08 14:40:27 goethe sshd[22199]: pam_unix(sshd:session): session opened for user ubuntu(uid=1000) by ubuntu(uid=0)
+Aug 08 14:42:26 goethe sshd[22436]: Connection closed by invalid user ubnt 195.178.110.137 port 54010 [preauth]
+Aug 08 14:43:41 goethe sshd[22511]: pam_unix(sshd:session): session opened for user ubuntu(uid=1000) by ubuntu(uid=0)
+Aug 08 14:46:41 goethe sshd[22667]: Connection closed by authenticating user root 114.143.26.9 port 60339 [preauth]
+Aug 08 15:02:28 goethe sshd[23794]: Connection closed by 115.220.2.156 port 40264
+Aug 08 15:09:56 goethe sshd[23925]: Connection closed by authenticating user root 114.143.26.9 port 54142 [preauth]
+Aug 08 15:11:00 goethe sshd[23937]: Connection closed by authenticating user root 43.226.39.177 port 35052 [preauth]
+Aug 08 15:12:12 goethe sshd[23948]: pam_unix(sshd:session): session opened for user ubuntu(uid=1000) by ubuntu(uid=0)
+Aug 08 15:12:16 goethe sshd[24037]: pam_unix(sshd:session): session opened for user ubuntu(uid=1000) by ubuntu(uid=0)
+Aug 08 15:12:20 goethe sshd[24096]: pam_unix(sshd:session): session opened for user ubuntu(uid=1000) by ubuntu(uid=0)
+Aug 08 15:12:27 goethe sshd[24155]: pam_unix(sshd:session): session opened for user ubuntu(uid=1000) by ubuntu(uid=0)
+Aug 08 15:15:52 goethe sshd[24277]: Connection closed by 43.226.39.177 port 39060 [preauth]
+Aug 08 15:16:09 goethe sshd[24283]: Connection closed by 43.226.39.177 port 43044 [preauth]
+Aug 08 15:19:12 goethe sshd[24431]: Connection closed by 77.90.185.16 port 65105
+ubuntu@goethe:~$ 
