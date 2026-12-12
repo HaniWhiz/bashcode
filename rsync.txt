@@ -18,3 +18,9 @@ sudo rsync -aAXH --numeric-ids --delete --info=progress2 \
   --exclude='/etc/resolv.conf' \
   --exclude='/etc/ssh/ssh_host_*' \
   root@OLD_SERVER:/ /
+
+
+
+rsync -a --info=progress2 --rsync-path="sudo rsync" \
+  ubuntu@gt.honeyhost.click:/etc/letsencrypt/ \
+  /etc/letsencrypt/
